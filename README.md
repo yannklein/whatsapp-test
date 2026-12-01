@@ -149,6 +149,6 @@ The code implemented in this controller replies ``Hi, I'm the bot 👋`` to any 
 1. On Whapi, in Settings, set the Webhook URL. It depends on your heroku app name: `https://MY_HEROKU_APP.herokuapp.com/whatsapp/webhook`
 2. Click "Check webhook", it should get green, if not, call your teacher for help.
 
-![1796132125903](https://file+.vscode-resource.vscode-cdn.net/Users/kleinyann/code/yannklein/batch-2403/whatsapp-test/image/README/1796132125903.png)
+![1796132125903](image/README/1796132125903.png)
 
 3. On your Whatsapp, create a group with you and your teammates. Send a `/bit Hi!` in the group. The bot should reply to you.
