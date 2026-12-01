@@ -4,8 +4,9 @@ class WhatsappWebhooksController < ApplicationController
 
   def create
     (params[:messages] || []).each do |message|
-      next if message[:from_me]          # ignore the bot's own messages
-      next unless message[:type] == "text"
+    next if message[:source] == "api"
+    next unless message[:type] == "text"
+    next unless message[:chat_id].to_s.end_with?("@g.us") # groups only, no private chats
 
       Message.create!(
         chat_id: message[:chat_id],      # the group id, ends with @g.us
