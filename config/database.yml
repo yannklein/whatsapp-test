@@ -1,3 +1,16 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: whatsapp_test_development
+
+test:
+  <<: *default
+  database: whatsapp_test_test
+
 production:
   <<: *default
   url: <%= ENV["DATABASE_URL"] %>
