@@ -24,8 +24,6 @@ class WhatsappWebhooksController < ApplicationController
         > _Made with Rails by Le Wagon students_
       TEXT
 
-
-
       if message.dig(:text, :body).to_s.start_with?("/bot")
         Whatsapp.send_text(message[:chat_id], "Hi, I'm the bot 👋")
         Whatsapp.send_text(message[:chat_id], "*Hi*, I'm _stylish_ 👋")

@@ -42,6 +42,10 @@ class Whatsapp
     post("/messages/text", { to: chat_id, body: text })
   end
 
+  def self.send_image(chat_id, image_url, caption = nil)
+    post("/messages/image", { to: chat_id, media: image_url, caption: caption })
+  end
+
   def self.create_group(name, phone_numbers)
     post("/groups", { subject: name, participants: phone_numbers })
   end
@@ -79,7 +83,7 @@ post "/whatsapp/webhook/messages", to: "whatsapp_webhooks#create"
 
 Create a new controller: `rails g controller WhatsappWebhooksController` with this inside:
 
-```Shell
+```Ruby
 class WhatsappWebhooksController < ApplicationController
   skip_before_action :verify_authenticity_token
   skip_before_action :authenticate_user!, raise: false
@@ -96,8 +100,24 @@ class WhatsappWebhooksController < ApplicationController
         body:    message.dig(:text, :body)
       )
 
+      caption = <<~TEXT
+        *🤖 Hi, I'm the bot!*
+
+        Here's what I can do:
+        - `/bot` say hello
+        - `/bot weather` get the forecast
+      
+        > _Made with Rails by Le Wagon students_
+      TEXT
+
       if message.dig(:text, :body).to_s.start_with?("/bot")
         Whatsapp.send_text(message[:chat_id], "Hi, I'm the bot 👋")
+        Whatsapp.send_text(message[:chat_id], "*Hi*, I'm _stylish_ 👋")
+        Whatsapp.send_image(
+          message[:chat_id],
+          "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+          caption
+        )
       end
     end
 
