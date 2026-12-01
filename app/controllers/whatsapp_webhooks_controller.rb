@@ -14,8 +14,26 @@ class WhatsappWebhooksController < ApplicationController
         body:    message.dig(:text, :body)
       )
 
+      caption = <<~TEXT
+        *🤖 Hi, I'm the bot!*
+
+        Here's what I can do:
+        - `/bot` say hello
+        - `/bot weather` get the forecast
+        
+        > _Made with Rails by Le Wagon students_
+      TEXT
+
+
+
       if message.dig(:text, :body).to_s.start_with?("/bot")
         Whatsapp.send_text(message[:chat_id], "Hi, I'm the bot 👋")
+        Whatsapp.send_text(message[:chat_id], "*Hi*, I'm _stylish_ 👋")
+        Whatsapp.send_image(
+          message[:chat_id],
+          "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+          caption
+        )
       end
     end
 

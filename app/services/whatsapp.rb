@@ -7,6 +7,10 @@ class Whatsapp
     post("/messages/text", { to: chat_id, body: text })
   end
 
+  def self.send_image(chat_id, image_url, caption = nil)
+    post("/messages/image", { to: chat_id, media: image_url, caption: caption })
+  end
+
   def self.create_group(name, phone_numbers)
     post("/groups", { subject: name, participants: phone_numbers })
   end
