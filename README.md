@@ -18,12 +18,11 @@ This is a tutorial to install a whatsapp messaging on your Rails app. It uses [W
 
 ![1796132125903](image/README/1796132125903.png)
 
-
 ## Step 2: setup  the Rails app
 
 Make sure you have a Rails app with a Message model, the message to and from Whatsapp will be saved using this Model.
 
-The Message model shold have a `wa_chat_id`(that olds the Whatsapp chat id, e.g. "13135555657@s.whatsapp.net")
+The Message model shold have a `wa_chat_id`(that holds the Whatsapp chat id, e.g. "13135555657@s.whatsapp.net")
 
 ### 1. Setup a Whatsapp service
 
@@ -95,7 +94,7 @@ class WhatsappWebhooksController < ApplicationController
     next unless message[:chat_id].to_s.end_with?("@g.us") # groups only, no private chats
 
       Message.create!(
-        chat_id: message[:chat_id],      # the group id, ends with @g.us
+        wa_chat_id: message[:chat_id],      # the group id, ends with @g.us
         author:  message[:from_name],
         body:    message.dig(:text, :body)
       )
@@ -106,7 +105,7 @@ class WhatsappWebhooksController < ApplicationController
         Here's what I can do:
         - `/bot` say hello
         - `/bot weather` get the forecast
-      
+    
         > _Made with Rails by Le Wagon students_
       TEXT
 
